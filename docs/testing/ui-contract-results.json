@@ -1,0 +1,523 @@
+{
+  "method": "Actual static/app.js in Node V8 VM, minimal DOM adapter, real loopback HTTP API and temporary SQLite. No browser rendering or screenshots.",
+  "tests_run": 16,
+  "failures": 0,
+  "results": [
+    {
+      "name": "Начальная страница и нулевой счётчик",
+      "status": "passed"
+    },
+    {
+      "name": "Поиск и фильтр через обработчик формы",
+      "status": "passed"
+    },
+    {
+      "name": "Пустой результат поиска",
+      "status": "passed"
+    },
+    {
+      "name": "Карточка и добавление 2 м²",
+      "status": "passed"
+    },
+    {
+      "name": "Изменение количества и удаление",
+      "status": "passed"
+    },
+    {
+      "name": "Корзина сохраняется после регистрации",
+      "status": "passed"
+    },
+    {
+      "name": "Форма показывает контактные поля",
+      "status": "passed"
+    },
+    {
+      "name": "Ошибка телефона от API отображается в интерфейсе",
+      "status": "passed"
+    },
+    {
+      "name": "Для доставки требуется адрес",
+      "status": "passed"
+    },
+    {
+      "name": "Оформление и открытие одной сохранённой заявки",
+      "status": "passed"
+    },
+    {
+      "name": "Вход администратора и расчёт 1500 рублей",
+      "status": "passed"
+    },
+    {
+      "name": "Отказ оплаты сохраняет возможность повторить",
+      "status": "passed"
+    },
+    {
+      "name": "Повторная попытка успешно оплачивается",
+      "status": "passed"
+    },
+    {
+      "name": "Администратор завершает заказ, покупатель видит результат",
+      "status": "passed"
+    },
+    {
+      "name": "Покупателю запрещён административный экран",
+      "status": "passed"
+    },
+    {
+      "name": "Штучная единица задаёт целый шаг ввода",
+      "status": "passed"
+    }
+  ],
+  "http_trace": [
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "PUT",
+      "path": "/api/cart/items",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "PUT",
+      "path": "/api/cart/items",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "DELETE",
+      "path": "/api/cart/items/3",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "PUT",
+      "path": "/api/cart/items",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 422
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 422
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/orders",
+      "status": 201
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "POST",
+      "path": "/api/admin/orders/1/quote",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/orders/1/payments",
+      "status": 201
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/payments/0b1794f1-9b12-48cc-a49e-0015d6938941/simulate",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/orders/1/payments",
+      "status": 201
+    },
+    {
+      "client": "buyer",
+      "method": "POST",
+      "path": "/api/payments/3daf34ac-cbb7-470a-917d-756652dcdf43/simulate",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "POST",
+      "path": "/api/admin/orders/1/status",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "POST",
+      "path": "/api/admin/orders/1/status",
+      "status": 200
+    },
+    {
+      "client": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/orders/1",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "status": 403
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
+      "method": "GET",
+      "path": "/api/cart",
+      "status": 200
+    }
+  ]
+}
