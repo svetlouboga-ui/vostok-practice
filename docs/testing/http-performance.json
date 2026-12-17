@@ -1,0 +1,8 @@
+{
+  "method": "100 sequential GET /api/products through a loopback HTTP server; 6 products; one process; no production-load claim",
+  "requests": 100,
+  "successes": 100,
+  "mean_ms": 1.444,
+  "p95_ms": 1.791,
+  "max_ms": 3.329
+}
