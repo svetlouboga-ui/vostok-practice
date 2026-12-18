@@ -4,6 +4,10 @@ const notice = document.querySelector('#notice');
 let state = {csrf_token: '', user: null};
 let products = [];
 let busy = false;
+function setBusy(value) {
+  busy=value;
+  document.querySelectorAll('button').forEach(control=>{control.disabled=value;});
+}
 const labels = {awaiting_quote:'Ожидает расчёта', awaiting_payment:'Ожидает оплаты', paid:'Оплачено', processing:'В работе', completed:'Завершено', cancelled:'Отменено', pending:'Ожидает результата', succeeded:'Успешно', failed:'Отклонено'};
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = value => value == null ? 'Цена по запросу' : new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'}).format(value/100);
@@ -16,9 +20,15 @@ sessionStorage.setItem('submission-key', submissionKey);
 function newSubmission() {submissionKey=idkey();sessionStorage.setItem('submission-key', submissionKey);}
 function message(text, error=false, fields=[]) {
   notice.hidden=false;notice.className=error?'error':'';
-  notice.innerHTML=esc(text)+(fields.length?`<ul>${fields.map(f=>`<li>${esc(f.field)}: ${esc(f.message)}</li>`).join('')}</ul>`:'');
+  const fieldNames={name:'Имя',phone:'Телефон',email:'Электронная почта',password:'Пароль',organization:'Организация',delivery:'Способ получения',address:'Адрес доставки',comment:'Комментарий',consent:'Согласие',quantity:'Количество',unit_price_kopeks:'Цена за единицу',category:'Категория',description:'Описание',unit:'Единица',slug:'Код материала'};
+  notice.innerHTML=esc(text)+(fields.length?`<ul>${fields.map(f=>`<li>${esc(fieldNames[f.field]||'Форма')}: ${esc(f.message)}</li>`).join('')}</ul>`:'');
   if(error)notice.focus();
 }
+function clearEditedError(event) {
+  if(notice.className==='error'&&event.target.closest('[data-form]'))notice.hidden=true;
+}
+document.addEventListener('input',clearEditedError);
+document.addEventListener('change',clearEditedError);
 async function api(path, options={}) {
   const response=await fetch('/api'+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json','X-CSRF-Token':state.csrf_token,...options.headers}});
   const data=await response.json();
@@ -109,7 +119,7 @@ function kopeks(text) {
 }
 document.addEventListener('submit',async event=>{
   const form=event.target.closest('[data-form]');if(!form)return;event.preventDefault();if(busy)return;
-  const data=Object.fromEntries(new FormData(form));busy=true;const submit=form.querySelector('button');if(submit)submit.disabled=true;
+  const data=Object.fromEntries(new FormData(form));setBusy(true);const submit=form.querySelector('button');if(submit)submit.disabled=true;
   try {
     switch(form.dataset.form){
       case 'search':await catalog(data.q,data.category);break;
@@ -120,10 +130,10 @@ document.addEventListener('submit',async event=>{
       case 'product':{const body=JSON.stringify({...data,active:!!data.active});await api('/admin/products'+(form.dataset.id?'/'+form.dataset.id:''),{method:form.dataset.id?'PUT':'POST',body});await adminProducts();message('Материал сохранён.');break;}
     }
   }catch(error){message(error.message,true,error.fields);}
-  finally{busy=false;if(submit)submit.disabled=false;}
+  finally{setBusy(false);if(submit)submit.disabled=false;}
 });
 document.addEventListener('click',async event=>{
-  const target=event.target.closest('[data-action],#logout');if(!target||busy)return;busy=true;target.disabled=true;
+  const target=event.target.closest('[data-action],#logout');if(!target||busy)return;setBusy(true);target.disabled=true;
   try {
     const action=target.dataset.action,id=target.dataset.id;
     if(target.id==='logout'){state=await api('/auth/logout',{method:'POST'});location.hash='#/';await render();}
@@ -133,7 +143,7 @@ document.addEventListener('click',async event=>{
     if(action==='simulate'){await api('/payments/'+id+'/simulate',{method:'POST',body:JSON.stringify({result:target.dataset.result})});location.hash='#/order/'+target.dataset.order;}
     if(action==='status'){await api('/admin/orders/'+id+'/status',{method:'POST',body:JSON.stringify({status:target.dataset.status})});await orders(true);message('Статус заказа обновлён.');}
   }catch(error){message(error.message,true,error.fields);}
-  finally{busy=false;target.disabled=false;}
+  finally{setBusy(false);target.disabled=false;}
 });
 window.addEventListener('hashchange',render);
 (async()=>{try{state=await api('/session');await render();}catch(error){view.innerHTML='<h1>Сервис недоступен</h1><p>Проверьте, запущен ли локальный сервер, и обновите страницу.</p>';}})();

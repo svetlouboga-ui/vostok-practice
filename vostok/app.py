@@ -38,7 +38,21 @@ def create_app(db_path=None,secure_cookie=False):
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request,exc):
-        errors=[{'field':'.'.join(str(x) for x in e['loc'] if x!='body'),'message':e['msg'].removeprefix('Value error, ')} for e in exc.errors()]
+        def description(error):
+            kind=error['type'];context=error.get('ctx',{})
+            if 'phone' in error['loc']:
+                return 'Введите российский номер из 11 цифр, начиная с +7 или 8'
+            if kind=='string_too_short':return f"Введите не менее {context['min_length']} символов"
+            if kind=='string_too_long':return f"Введите не более {context['max_length']} символов"
+            if kind=='missing':return 'Заполните обязательное поле'
+            if kind=='literal_error':return 'Выберите допустимое значение'
+            if kind=='extra_forbidden':return 'Передано лишнее поле'
+            if kind in {'int_type','int_parsing','decimal_parsing','decimal_type'}:return 'Укажите корректное число'
+            if kind in {'greater_than','greater_than_equal'}:return 'Укажите положительное значение'
+            if kind in {'less_than','less_than_equal'}:return 'Значение превышает допустимый предел'
+            if kind in {'string_pattern_mismatch','decimal_max_digits','decimal_max_places'}:return 'Проверьте формат значения'
+            return error['msg'].removeprefix('Value error, ')
+        errors=[{'field':'.'.join(str(x) for x in e['loc'] if x!='body'),'message':description(e)} for e in exc.errors()]
         return JSONResponse(status_code=422,content={'error':{'code':'validation_error','message':'Проверьте заполнение полей','fields':errors}})
 
     @app.exception_handler(HTTPException)

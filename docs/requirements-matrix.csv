@@ -15,5 +15,5 @@
 3.1;2;Работоспособность связей;docs/testing/test-results.json
 3.2;2;Функциональные и нефункциональные проверки;tests/, docs/testing/
 3.3;2;Структура репозитория и инструкция запуска;README.md, .gitignore, requirements.txt
-3.4;2;Листинги и JSON готовы, скриншоты не подготовлены;vostok/, docs/examples/, docs/verification-status.md
+3.4;2;Листинги, JSON и 20 реальных скриншотов;vostok/, docs/examples/, docs/screenshots/, docs/testing/browser-report.json
 4;2;Оформление отчёта;Комплект документов ПП

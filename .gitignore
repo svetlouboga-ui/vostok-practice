@@ -5,3 +5,7 @@ instance/
 .env
 .DS_Store
 .test-tmp/
+
+docs/testing/browser-run-*/
+
+Результат_браузерной_проверки.zip

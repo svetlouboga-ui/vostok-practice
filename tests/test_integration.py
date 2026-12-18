@@ -124,6 +124,8 @@ class IntegrationTests(unittest.TestCase):
     def test_13_validation_preserves_cart_and_db(self):
         self.login();self.item();data={'name':'Тест','phone':'123','delivery':'delivery','address':'','consent':False,'submission_key':'invalid-form-01'}
         r=self.call('POST','/orders',data);self.assertEqual(r.status_code,422);self.assertIn('fields',r.json()['error'])
+        phone_error=next(e for e in r.json()['error']['fields'] if e['field']=='phone')
+        self.assertIn('Введите российский номер',phone_error['message'])
         with transaction(self.db) as con:self.assertEqual(con.execute('SELECT COUNT(*) FROM orders').fetchone()[0],0)
         self.assertEqual(self.client.get('/api/cart').json()['count'],1)
 

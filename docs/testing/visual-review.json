@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-19",
+  "method": "AI visual inspection of actual Chromium PNGs, not a participant usability study",
+  "files_reviewed": [
+    "01-home.png",
+    "02-catalog.png",
+    "03-search.png",
+    "04-empty-search.png",
+    "05-product.png",
+    "06-empty-cart.png",
+    "07-cart.png",
+    "08-form-error.png",
+    "09-filled-form.png",
+    "10-created-order.png",
+    "11-admin-quote.png",
+    "12-buyer-quote.png",
+    "13-sandbox.png",
+    "14-declined.png",
+    "15-paid.png",
+    "16-completed.png",
+    "17-mobile-catalog.png",
+    "18-mobile-product.png",
+    "19-mobile-result.png",
+    "20-cancelled.png"
+  ],
+  "findings_fixed": [
+    "Buttons disabled while request pending; verified with 300ms network latency",
+    "Russian field messages and clearing stale error after edit",
+    "Narrow table layout at 390px; no inner table clipping in repeated browser check"
+  ],
+  "limits": [
+    "Viewport emulation, not a physical smartphone",
+    "Not a full accessibility or security audit"
+  ],
+  "report_excerpts": [
+    {
+      "original": "18-mobile-product.png",
+      "bounds": [
+        0,
+        300,
+        390,
+        1350
+      ],
+      "purpose": "Readable screenshot excerpt in report; full original retained"
+    },
+    {
+      "original": "19-mobile-result.png",
+      "bounds": [
+        0,
+        220,
+        390,
+        1150
+      ],
+      "purpose": "Readable screenshot excerpt in report; full original retained"
+    }
+  ],
+  "sha256": {
+    "01-home.png": "8fda7a04f9bf0e12a60cac1c663dcb65884e3d62e3d60cc1b7b9ca30f2d0720f",
+    "02-catalog.png": "d157fd2c027de22b16b74cf616921cc037aa07f217f54c089add8b088aee79ac",
+    "03-search.png": "053934fd23c3c485e33fde8f5750b3ead9f2d864d3c77d7a49508d432546aa67",
+    "04-empty-search.png": "113583dd4a741baab6ce06328fc840908c0ad3b05efc32d71fdb8b16eaed30fe",
+    "05-product.png": "f5954fa31b8d7f69eb56764344259f3832e507e8debc34a9ddcbad4f6d464e12",
+    "06-empty-cart.png": "bc95982683522db9fc4b2a98add5864e0dd2c1b65395e5dadd9f00fc53e6fd9d",
+    "07-cart.png": "c8e61673a8b68632a3e204553e0d2f0e0e5acf371d7117bd30508da9de6303fa",
+    "08-form-error.png": "b8b572ba94619a5fc1fc3f31371b7dfce03d8544a5ae20c7efd9c2e756411239",
+    "09-filled-form.png": "ab8e254c244e89e6b9f47958a20c27da3fb9c5d1342e356b0120a7976db530eb",
+    "10-created-order.png": "5ffe6ac9a987713ba656489aade0d52a6ff96b1f4d27b8f06e26ac2579f7c48f",
+    "11-admin-quote.png": "d3b44580ecd67123b2e2c55f41b0856e483d695ea1913b519f18b33fa34672b9",
+    "12-buyer-quote.png": "2ce2fcfd9668b361c07430b1e757ea8c8f083828294f0bf7e504ac3104398da4",
+    "13-sandbox.png": "be61ac79fb5279b7c7818effe05bf4c23cac5081f56f8a0748e0826ae60eece0",
+    "14-declined.png": "94404586af5fca4e1f07ef2f7f1ff50c0304edb13844dde3faa8c64ef07cd3df",
+    "15-paid.png": "1828cb644f5e6996cc2d837fc3e4f137157e9e57e5a311872e4f9ae5d3decd74",
+    "16-completed.png": "abef1a0c97e6e3d7778b9378d8acb980445f83cd208905fcbb341643cb31d3eb",
+    "17-mobile-catalog.png": "a71c4e0daec322079765dcc0338c2157b828547a3756f081fb781882e9c2035a",
+    "18-mobile-product.png": "d39bd0ddf3049e7ecf5b9fe6dae41265726c29fe08e1f22906a1f91b35a2a331",
+    "19-mobile-result.png": "9ccfc4580add439c804ef81662e33f4727895cb85b68e68b6e2ed2f26bd2ca0f",
+    "20-cancelled.png": "1a0a73abf1574f53d6db573dd7e03e79eb18e7659881e7cdfd193987b641c69c"
+  }
+}

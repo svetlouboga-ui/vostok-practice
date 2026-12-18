@@ -1,0 +1,342 @@
+{
+  "method": "Chromium, actual DOM/CSS and real FastAPI/SQLite; temporary database",
+  "started_at_utc": "2026-12-18T19:36:44.169330+00:00",
+  "checks": [
+    {
+      "step": 1,
+      "title": "Главная страница, нулевой счётчик и отсутствие горизонтальной обрезки",
+      "status": "passed"
+    },
+    {
+      "step": 2,
+      "title": "Карточка материала: Блоки фундаментные",
+      "status": "passed"
+    },
+    {
+      "step": 3,
+      "title": "Карточка материала: Камни стеновые",
+      "status": "passed"
+    },
+    {
+      "step": 4,
+      "title": "Карточка материала: Тротуарная плитка",
+      "status": "passed"
+    },
+    {
+      "step": 5,
+      "title": "Карточка материала: Бордюры",
+      "status": "passed"
+    },
+    {
+      "step": 6,
+      "title": "Карточка материала: Плиты перекрытия",
+      "status": "passed"
+    },
+    {
+      "step": 7,
+      "title": "Карточка материала: Кольца стеновые",
+      "status": "passed"
+    },
+    {
+      "step": 8,
+      "title": "Совместная работа поиска и категории",
+      "status": "passed"
+    },
+    {
+      "step": 9,
+      "title": "Пустой результат поиска и пояснение пользователю",
+      "status": "passed"
+    },
+    {
+      "step": 10,
+      "title": "Изменение количества и удаление материала",
+      "status": "passed"
+    },
+    {
+      "step": 11,
+      "title": "Неавторизованный пользователь направлен к входу",
+      "status": "passed"
+    },
+    {
+      "step": 12,
+      "title": "Регистрация через интерфейс сохраняет корзину",
+      "status": "passed"
+    },
+    {
+      "step": 13,
+      "title": "Ошибочный телефон отклонён; форма остаётся доступна",
+      "status": "passed"
+    },
+    {
+      "step": 14,
+      "title": "Для доставки требуется адрес",
+      "status": "passed"
+    },
+    {
+      "step": 15,
+      "title": "Изменение ошибочного поля убирает устаревшее сообщение",
+      "status": "passed"
+    },
+    {
+      "step": 16,
+      "title": "Создание заявки, очистка корзины и статус ожидания расчёта",
+      "status": "passed"
+    },
+    {
+      "step": 17,
+      "title": "Вход администратора и сохранение расчёта",
+      "status": "passed"
+    },
+    {
+      "step": 18,
+      "title": "Отказ локального платежа сохраняет возможность повтора",
+      "status": "passed"
+    },
+    {
+      "step": 19,
+      "title": "Повтор оплаты успешно меняет статус заявки",
+      "status": "passed"
+    },
+    {
+      "step": 20,
+      "title": "Обработка администратором отражается у покупателя",
+      "status": "passed"
+    },
+    {
+      "step": 21,
+      "title": "Покупателю запрещён доступ в админ-панель",
+      "status": "passed"
+    },
+    {
+      "step": 22,
+      "title": "Администратор видит редактор каталога",
+      "status": "passed"
+    },
+    {
+      "step": 23,
+      "title": "Мобильная ширина: каталог, карточка и результат без горизонтальной обрезки",
+      "status": "passed"
+    },
+    {
+      "step": 24,
+      "title": "Поиск с клавиатуры: ввод, Tab и Enter",
+      "status": "passed"
+    },
+    {
+      "step": 25,
+      "title": "При задержке сети 300 мс кнопки блокируются до завершения запроса",
+      "status": "passed"
+    },
+    {
+      "step": 26,
+      "title": "Отмена новой заявки через интерфейс",
+      "status": "passed"
+    },
+    {
+      "step": 27,
+      "title": "Администратор создаёт и скрывает материал; публичный каталог обновляется",
+      "status": "passed"
+    },
+    {
+      "step": 28,
+      "title": "После перезапуска сервера сохраняются сессия и завершённый заказ",
+      "status": "passed"
+    },
+    {
+      "step": 29,
+      "title": "Выход из аккаунта закрывает личные заявки",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-home.png",
+      "caption": "Главная страница работающей реализации ПП",
+      "url": "http://127.0.0.1:42919/#/",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "02-catalog.png",
+      "caption": "Каталог: шесть групп продукции",
+      "url": "http://127.0.0.1:42919/#/catalog",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "03-search.png",
+      "caption": "Поиск и фильтрация: тротуарная плитка",
+      "url": "http://127.0.0.1:42919/#/catalog",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "04-empty-search.png",
+      "caption": "Сообщение при отсутствии результатов поиска",
+      "url": "http://127.0.0.1:42919/#/catalog",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "05-product.png",
+      "caption": "Карточка плитки: добавление 2 м² в заявку",
+      "url": "http://127.0.0.1:42919/#/product/3",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "06-empty-cart.png",
+      "caption": "Заявка после удаления материала",
+      "url": "http://127.0.0.1:42919/#/cart",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "07-cart.png",
+      "caption": "Заявка на расчёт: 2 м² плитки",
+      "url": "http://127.0.0.1:42919/#/cart",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "08-form-error.png",
+      "caption": "Ошибка валидации телефона при оформлении",
+      "url": "http://127.0.0.1:42919/#/checkout",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "09-filled-form.png",
+      "caption": "Заполненная форма перед отправкой; тестовые контактные данные",
+      "url": "http://127.0.0.1:42919/#/checkout",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "10-created-order.png",
+      "caption": "Заявка сохранена в БД и ожидает расчёта",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "11-admin-quote.png",
+      "caption": "Администратор: расчёт тестовой цены 750 ₽/м², итог 1500 ₽",
+      "url": "http://127.0.0.1:42919/#/admin",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "12-buyer-quote.png",
+      "caption": "Покупатель видит рассчитанную сумму своей заявки",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "13-sandbox.png",
+      "caption": "Локальный имитатор оплаты; банковских операций нет",
+      "url": "http://127.0.0.1:42919/#/payment/1/37cdbbcb-c5bb-4d9f-a6a6-88f0c8d84412",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "14-declined.png",
+      "caption": "Отказ учебной оплаты; доступен повтор",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "15-paid.png",
+      "caption": "Успешная учебная оплата связана с той же заявкой",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "16-completed.png",
+      "caption": "Завершённый заказ в личном кабинете покупателя",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    },
+    {
+      "file": "17-mobile-catalog.png",
+      "caption": "Эмуляция области просмотра 390×844: catalog",
+      "url": "http://127.0.0.1:42919/#/catalog",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "18-mobile-product.png",
+      "caption": "Эмуляция области просмотра 390×844: product",
+      "url": "http://127.0.0.1:42919/#/product/3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "19-mobile-result.png",
+      "caption": "Эмуляция области просмотра 390×844: order",
+      "url": "http://127.0.0.1:42919/#/order/1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "20-cancelled.png",
+      "caption": "Отмена отдельной тестовой заявки до расчёта",
+      "url": "http://127.0.0.1:42919/#/order/2",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      }
+    }
+  ],
+  "page_errors": [],
+  "status": "passed",
+  "mobile_note": "Viewport emulation 390x844; not a physical phone test.",
+  "browser_version": "158.0.8127.0",
+  "desktop_viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "finished_at_utc": "2026-12-18T19:36:56.831514+00:00"
+}

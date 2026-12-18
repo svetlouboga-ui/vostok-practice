@@ -12,7 +12,7 @@ const tick=()=>new Promise(r=>setTimeout(r,5));
 function client(label) {
   const nodes=new Map(),events={},winEvents={},storage=new Map();let cookie='',inFlight=0;
   const node=id=>nodes.get(id)||nodes.set(id,{hidden:true,_text:'',get textContent(){return this._text;},set textContent(v){this._text=String(v);},innerHTML:'',href:'',className:'',focus(){this.focused=true;}}).get(id);
-  const document={querySelector:node,addEventListener(name,fn){events[name]=fn;}};
+  const document={querySelector:node,querySelectorAll(){return [...nodes.values()];},addEventListener(name,fn){events[name]=fn;}};
   const context=vm.createContext({document,window:{scrollTo(){},addEventListener(name,fn){winEvents[name]=fn;}},location:{hash:''},crypto:webcrypto,Intl,console,
     sessionStorage:{getItem(k){return storage.get(k)||null;},setItem(k,v){storage.set(k,String(v));}},
     FormData:class {constructor(form){this.data=Object.entries(form.fields);} [Symbol.iterator](){return this.data[Symbol.iterator]();}},
@@ -45,7 +45,7 @@ await test('Изменение количества и удаление',async()
 await test('Корзина сохраняется после регистрации',async()=>{await buyer.submit('add-item',{quantity:'2'},{id:'3'});await buyer.submit('register',{name:'Тестовый покупатель',email:'ui-buyer@example.test',password:'Local-test-only-2026!'});await buyer.route('#/cart');assert.match(buyer.html(),/Тротуарная плитка/);assert.equal(buyer.node('#account-link').textContent,'Тестовый покупатель');assert.equal(buyer.node('#admin-link').hidden,true);});
 await test('Форма показывает контактные поля',async()=>{await buyer.route('#/checkout');for(const name of ['phone','name','delivery','address','consent'])assert.match(buyer.html(),new RegExp('name="'+name+'"'));});
 const form={name:'Тестовый покупатель',phone:'+79000000000',organization:'',delivery:'pickup',address:'',comment:'',consent:'on'};
-await test('Ошибка телефона от API отображается в интерфейсе',async()=>{await buyer.submit('checkout',{...form,phone:'123'});assert.match(buyer.message(),/Проверьте заполнение полей/);assert.match(buyer.message(),/phone/);assert.equal((await buyer.request('/cart')).count,1);});
+await test('Ошибка телефона от API отображается в интерфейсе',async()=>{await buyer.submit('checkout',{...form,phone:'123'});assert.match(buyer.message(),/Проверьте заполнение полей/);assert.match(buyer.message(),/Телефон/);assert.match(buyer.message(),/Введите российский номер/);assert.doesNotMatch(buyer.message(),/String should/);assert.equal((await buyer.request('/cart')).count,1);});
 await test('Для доставки требуется адрес',async()=>{await buyer.submit('checkout',{...form,delivery:'delivery'});assert.match(buyer.message(),/Для доставки укажите адрес/);assert.equal((await buyer.request('/orders')).items.length,0);});
 let oid;
 await test('Оформление и открытие одной сохранённой заявки',async()=>{await buyer.submit('checkout',form);oid=Number(buyer.context.location.hash.split('/').at(-1));assert.ok(oid>0);await buyer.route('#/order/'+oid);assert.match(buyer.html(),/Ожидает расчёта/);assert.match(buyer.html(),/Тротуарная плитка/);assert.equal((await buyer.request('/cart')).count,0);});

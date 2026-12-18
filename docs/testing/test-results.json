@@ -8,167 +8,167 @@
     {
       "test": "test_integration.IntegrationTests.test_01_catalog_search_filter",
       "status": "passed",
-      "seconds": 0.0247
+      "seconds": 0.0676
     },
     {
       "test": "test_integration.IntegrationTests.test_02_cart_session_isolation",
       "status": "passed",
-      "seconds": 0.043
+      "seconds": 0.0528
     },
     {
       "test": "test_integration.IntegrationTests.test_03_cart_update_delete",
       "status": "passed",
-      "seconds": 0.023
+      "seconds": 0.0464
     },
     {
       "test": "test_integration.IntegrationTests.test_04_invalid_quantities",
       "status": "passed",
-      "seconds": 0.024
+      "seconds": 0.0456
     },
     {
       "test": "test_integration.IntegrationTests.test_05_missing_product",
       "status": "passed",
-      "seconds": 0.024
+      "seconds": 0.0392
     },
     {
       "test": "test_integration.IntegrationTests.test_06_csrf",
       "status": "passed",
-      "seconds": 0.0312
+      "seconds": 0.0277
     },
     {
       "test": "test_integration.IntegrationTests.test_07_registration_no_privilege_escalation",
       "status": "passed",
-      "seconds": 0.1947
+      "seconds": 0.2519
     },
     {
       "test": "test_integration.IntegrationTests.test_08_session_rotation_retains_cart",
       "status": "passed",
-      "seconds": 0.1113
+      "seconds": 0.1369
     },
     {
       "test": "test_integration.IntegrationTests.test_09_login_rate_limit",
       "status": "passed",
-      "seconds": 0.4622
+      "seconds": 0.5824
     },
     {
       "test": "test_integration.IntegrationTests.test_10_customer_cannot_access_admin",
       "status": "passed",
-      "seconds": 0.1076
+      "seconds": 0.1281
     },
     {
       "test": "test_integration.IntegrationTests.test_11_anonymous_cannot_checkout",
       "status": "passed",
-      "seconds": 0.0191
+      "seconds": 0.0394
     },
     {
       "test": "test_integration.IntegrationTests.test_12_empty_cart_rejected",
       "status": "passed",
-      "seconds": 0.1085
+      "seconds": 0.1345
     },
     {
       "test": "test_integration.IntegrationTests.test_13_validation_preserves_cart_and_db",
       "status": "passed",
-      "seconds": 0.1226
+      "seconds": 0.1517
     },
     {
       "test": "test_integration.IntegrationTests.test_14_checkout_idempotency",
       "status": "passed",
-      "seconds": 0.1215
+      "seconds": 0.1547
     },
     {
       "test": "test_integration.IntegrationTests.test_15_foreign_order_hidden",
       "status": "passed",
-      "seconds": 0.2125
+      "seconds": 0.2711
     },
     {
       "test": "test_integration.IntegrationTests.test_16_payment_before_quote_denied",
       "status": "passed",
-      "seconds": 0.1153
+      "seconds": 0.1429
     },
     {
       "test": "test_integration.IntegrationTests.test_17_quote_is_server_calculated",
       "status": "passed",
-      "seconds": 0.2227
+      "seconds": 0.2411
     },
     {
       "test": "test_integration.IntegrationTests.test_18_quote_missing_duplicate_negative",
       "status": "passed",
-      "seconds": 0.2399
+      "seconds": 0.281
     },
     {
       "test": "test_integration.IntegrationTests.test_19_success_replay_cannot_double_pay",
       "status": "passed",
-      "seconds": 0.2394
+      "seconds": 0.3084
     },
     {
       "test": "test_integration.IntegrationTests.test_20_decline_then_retry",
       "status": "passed",
-      "seconds": 0.2418
+      "seconds": 0.3834
     },
     {
       "test": "test_integration.IntegrationTests.test_21_pending_payment_freezes_quote",
       "status": "passed",
-      "seconds": 0.2254
+      "seconds": 0.2926
     },
     {
       "test": "test_integration.IntegrationTests.test_22_cancel_invalidates_payment",
       "status": "passed",
-      "seconds": 0.2259
+      "seconds": 0.2854
     },
     {
       "test": "test_integration.IntegrationTests.test_23_admin_fulfilment_state_machine",
       "status": "passed",
-      "seconds": 0.2441
+      "seconds": 0.3193
     },
     {
       "test": "test_integration.IntegrationTests.test_24_catalog_admin_and_order_snapshot",
       "status": "passed",
-      "seconds": 0.2282
+      "seconds": 0.3026
     },
     {
       "test": "test_integration.IntegrationTests.test_25_catalog_change_rechecked_at_checkout",
       "status": "passed",
-      "seconds": 0.2085
+      "seconds": 0.2774
     },
     {
       "test": "test_integration.IntegrationTests.test_26_data_persists_in_new_application",
       "status": "passed",
-      "seconds": 0.2172
+      "seconds": 0.28
     },
     {
       "test": "test_integration.IntegrationTests.test_27_fk_and_integrity",
       "status": "passed",
-      "seconds": 0.0159
+      "seconds": 0.0215
     },
     {
       "test": "test_integration.IntegrationTests.test_28_sql_injection_is_data",
       "status": "passed",
-      "seconds": 0.0164
+      "seconds": 0.0228
     },
     {
       "test": "test_integration.IntegrationTests.test_29_cookie_and_response_headers",
       "status": "passed",
-      "seconds": 0.0213
+      "seconds": 0.0322
     },
     {
       "test": "test_integration.IntegrationTests.test_30_logout_and_expired_session",
       "status": "passed",
-      "seconds": 0.1192
+      "seconds": 0.1902
     },
     {
       "test": "test_integration.IntegrationTests.test_31_parallel_payment_results_are_idempotent",
       "status": "passed",
-      "seconds": 0.243
+      "seconds": 0.303
     },
     {
       "test": "test_integration.IntegrationTests.test_32_full_flow_and_json_artifacts",
       "status": "passed",
-      "seconds": 0.2372
+      "seconds": 0.3063
     },
     {
       "test": "test_integration.IntegrationTests.test_33_interface_assets_are_served",
       "status": "passed",
-      "seconds": 0.0247
+      "seconds": 0.0338
     }
   ]
 }

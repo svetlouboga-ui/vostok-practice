@@ -82,12 +82,6 @@
       "status": 200
     },
     {
-      "client": "admin",
-      "method": "GET",
-      "path": "/api/products",
-      "status": 200
-    },
-    {
       "client": "buyer",
       "method": "GET",
       "path": "/api/products",
@@ -95,12 +89,18 @@
     },
     {
       "client": "admin",
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "client": "buyer",
       "method": "GET",
       "path": "/api/cart",
       "status": 200
     },
     {
-      "client": "buyer",
+      "client": "admin",
       "method": "GET",
       "path": "/api/cart",
       "status": 200
@@ -384,7 +384,7 @@
     {
       "client": "buyer",
       "method": "POST",
-      "path": "/api/payments/0b1794f1-9b12-48cc-a49e-0015d6938941/simulate",
+      "path": "/api/payments/9054ce97-d6c6-4f58-ae28-0b71fd48d8e7/simulate",
       "status": 200
     },
     {
@@ -420,7 +420,7 @@
     {
       "client": "buyer",
       "method": "POST",
-      "path": "/api/payments/3daf34ac-cbb7-470a-917d-756652dcdf43/simulate",
+      "path": "/api/payments/852be610-ba66-427a-88af-f0c92e8fc1c4/simulate",
       "status": 200
     },
     {
